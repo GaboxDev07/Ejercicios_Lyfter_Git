@@ -57,5 +57,3 @@ def students_import_csv(read_path):
         print("The CSV file does not exist.")
         return[]
 
-
-# comment para que pueda hacer el pull request

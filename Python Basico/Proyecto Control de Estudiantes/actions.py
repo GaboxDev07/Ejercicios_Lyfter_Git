@@ -26,7 +26,7 @@ def get_valid_grade(prompt):
                 print(f"Please enter a numeric value")
 
 
-def get_students_info(number_of_students):
+def get_students_info(number_of_students, existing_students):
     students = []
     
     for number in range (number_of_students):
@@ -40,7 +40,7 @@ def get_students_info(number_of_students):
             classroom = input("Enter the class room: ")
 
 
-        while students_already_exist(students, full_name, classroom):
+        while students_already_exist(existing_students + students, full_name, classroom):
             full_name = input("Enter the full name: ")
             while not valid_name(full_name):
                 full_name = input("Enter the full name: ")
@@ -171,16 +171,16 @@ def failed_students(students):
 
     for student in students:
         has_failed = False
-        if student['grades']['spanish'] < 70:
+        if student['grades']['spanish'] < 60:
             has_failed = True
 
-        if student['grades']['english'] < 70:
+        if student['grades']['english'] < 60:
             has_failed = True
 
-        if student['grades']['social_studies'] < 70:
+        if student['grades']['social_studies'] < 60:
             has_failed = True
 
-        if student['grades']['science'] < 70:
+        if student['grades']['science'] < 60:
             has_failed = True
 
         if has_failed:
@@ -194,16 +194,16 @@ def show_failed_students(failed_students):
         print(f"Full Name: {student['full_name']}")
         print(f"Classroom: {student['classroom']}")
 
-        if student['grades']['spanish'] < 70:
+        if student['grades']['spanish'] < 60:
             print(f"Spanish grade: {student['grades']['spanish']}")
 
-        if student['grades']['english'] < 70:
+        if student['grades']['english'] < 60:
             print(f"English grade: {student['grades']['english']}")
 
-        if student['grades']['social_studies'] < 70:
+        if student['grades']['social_studies'] < 60:
             print(f"Sociales grade: {student['grades']['social_studies']}")
 
-        if student['grades']['science'] < 70:   
+        if student['grades']['science'] < 60:   
             print(f"Science grade: {student['grades']['science']}")
 
         print("-"* 40)
@@ -239,6 +239,8 @@ def delete_selected_student(students):
         return students
 
 
+
+
 def main_students_management(students):
     print("Bienvenido al programa de control de estudiantes.")
     get_number_of_students
@@ -254,5 +256,4 @@ def main_students_management(students):
     delete_selected_student
 
 
-# comment para que pueda hacer el pull request
 
