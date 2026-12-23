@@ -1,0 +1,18 @@
+
+
+class Circle:
+    def __init__(self, radius):
+        print(f"The current Radius for the circle is: {radius}")
+        self.radius = radius
+
+
+    def get_area_method(self):
+        area = 3.14 * self.radius ** 2
+        return area
+
+circle_1 = Circle(6)
+circle_2 = Circle(13)
+circle_3 = Circle(11)
+print(f"The Area for Circle 1 is: {circle_1.get_area_method()}")
+print(f"The Area for Circle 2 is: {circle_2.get_area_method()}")
+print(f"The Area for Circle 3 is: {circle_3.get_area_method()}")

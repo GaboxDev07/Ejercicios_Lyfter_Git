@@ -1,0 +1,49 @@
+print("Bienvenidos al ejercicio de OOP 2")
+
+class Bus:
+    def __init__(self,max_passengers):
+        print(f"The current amount of max passangers is: {max_passengers}")
+        self.max_passengers = max_passengers
+        self.passengers = []
+
+
+    def add_passengers(self, person):
+        if len(self.passengers) < self.max_passengers:
+            self.passengers.append(person)
+        else:
+            print("The Bus is full")
+
+
+    def remove_passengers(self):
+        name = input("Enter the name of the passenger: ")
+        person_found = False
+
+        for person in self.passengers:
+            if name.strip().lower() == person.name.strip().lower():
+                person_found = True
+                print(f"Name: {person.name}")
+                self.passengers.remove(person)
+                print(f"The passenger{name} has been removed from the bus.")
+                break
+        if not person_found:
+            print("The User is not in the bus.")
+
+
+
+
+class Person:
+    def __init__(self,name):
+        self.name = name
+
+
+bus_1 = Bus(2)
+
+person_1 = Person("Juan")
+person_2 = Person("Mary")
+person_3 = Person("Jose")
+
+bus_1.add_passengers(person_1)
+bus_1.add_passengers(person_2)
+bus_1.add_passengers(person_3)
+
+bus_1.remove_passengers()
